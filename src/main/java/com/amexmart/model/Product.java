@@ -1,5 +1,6 @@
 package com.amexmart.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -23,7 +24,11 @@ public class Product {
 
     private int stock;
 
-    private String category;
+    @ManyToOne
+    @JsonIgnore
+    @JoinColumn(name = "category_id")
+    private Category category;
+
 
     private String imageUrl; // for frontend
 }

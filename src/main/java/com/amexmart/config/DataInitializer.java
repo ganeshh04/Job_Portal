@@ -1,6 +1,7 @@
 package com.amexmart.config;
 
 import com.amexmart.model.Role;
+import com.amexmart.model.RoleName;
 import com.amexmart.model.User;
 import com.amexmart.repository.RoleRepository;
 import com.amexmart.repository.UserRepository;
@@ -10,7 +11,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.util.Set;
-
 @Component
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
@@ -23,11 +23,11 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) throws Exception {
 
         // Create roles
-        Role adminRole = roleRepository.findByName("ROLE_ADMIN")
-                .orElseGet(() -> roleRepository.save(new Role(null, "ROLE_ADMIN")));
+        Role adminRole = roleRepository.findByName(RoleName.ROLE_ADMIN)
+                .orElseGet(() -> roleRepository.save(new Role(null, RoleName.ROLE_ADMIN)));
 
-        Role userRole = roleRepository.findByName("ROLE_USER")
-                .orElseGet(() -> roleRepository.save(new Role(null, "ROLE_USER")));
+        Role userRole = roleRepository.findByName(RoleName.ROLE_USER)
+                .orElseGet(() -> roleRepository.save(new Role(null, RoleName.ROLE_USER)));
 
         // Create admin user
         if (!userRepository.existsByUsername("admin")) {

@@ -15,6 +15,6 @@ public class Role {
     private Long id;
 
     @Column(unique = true)
-    private String name;  // ROLE_USER or ROLE_ADMIN
+    private RoleName name;  // ROLE_USER or ROLE_ADMIN
 }
 

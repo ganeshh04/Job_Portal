@@ -4,6 +4,7 @@ import com.amexmart.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -29,10 +30,23 @@ public class SecurityConfig {
 
                         // Public endpoints
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers(
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/users/register").permitAll()
-                        .requestMatchers("/api/products/**").permitAll()
+                       // .requestMatchers("/api/products/**").permitAll()
 
-                        // User authenticated endpoints
+                                // Public GET requests only
+                                .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
+
+// Admin-only modifications
+                                .requestMatchers(HttpMethod.POST, "/api/products").hasRole("ADMIN")
+                                .requestMatchers(HttpMethod.PUT, "/api/products/**").hasRole("ADMIN")
+                                .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
+
+
+                                // User authenticated endpoints
                         .requestMatchers("/api/addresses/**").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/api/users/change-password").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/api/users/me").hasAnyRole("USER", "ADMIN")

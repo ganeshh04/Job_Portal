@@ -3,6 +3,7 @@ package com.amexmart.controller.admin;
 
 import com.amexmart.dto.UserResponseDto;
 import com.amexmart.model.Role;
+import com.amexmart.model.RoleName;
 import com.amexmart.model.User;
 import com.amexmart.repository.RoleRepository;
 import com.amexmart.repository.UserRepository;
@@ -37,7 +38,7 @@ public class AdminController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/users/{id}/roles")
-    public ResponseEntity<String> assignRoleToUser(@PathVariable Long id, @RequestParam String roleName) {
+    public ResponseEntity<String> assignRoleToUser(@PathVariable Long id, @RequestParam RoleName roleName) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
